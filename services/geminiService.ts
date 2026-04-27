@@ -188,7 +188,7 @@ export const fetchBookDeepDive = async (book: string, chapter: number, language:
 
   const data = await withRetry(async () => {
     const response = await window.puter.ai.chat(prompt, { model: MODEL_FAST });
-    const responseText = typeof response === 'string' ? response : (response?.text || '');
+    const responseText = typeof response === 'string' ? response : (response?.message?.content || response?.text || response?.choices?.[0]?.message?.content || response?.message || '');
     if (responseText) {
         try {
             return JSON.parse(cleanJson(responseText)) as DeepBookMetadata;
@@ -250,7 +250,7 @@ export const fetchVerseAnalysis = async (book: string, chapter: number, verse: n
 
   const data = await withRetry(async () => {
     const response = await window.puter.ai.chat(prompt, { model: MODEL_FAST });
-    const responseText = typeof response === 'string' ? response : (response?.text || '');
+    const responseText = typeof response === 'string' ? response : (response?.message?.content || response?.text || response?.choices?.[0]?.message?.content || response?.message || '');
     if (responseText) {
         return JSON.parse(cleanJson(responseText)) as VerseAnalysis;
     }
@@ -291,7 +291,7 @@ export const fetchWordAnalysis = async (book: string, chapter: number, verse: nu
 
   const data = await withRetry(async () => {
     const response = await window.puter.ai.chat(prompt, { model: MODEL_FAST });
-    const responseText = typeof response === 'string' ? response : (response?.text || '');
+    const responseText = typeof response === 'string' ? response : (response?.message?.content || response?.text || response?.choices?.[0]?.message?.content || response?.message || '');
     if (responseText) {
         return JSON.parse(cleanJson(responseText)) as WordAnalysis;
     }
